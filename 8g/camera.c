@@ -3,7 +3,6 @@
 
 int main()
 {
-    // Открываем веб-камеру (C++ стиль)
     cv::VideoCapture cap(0);
     
     // Проверка на ошибки
@@ -12,16 +11,16 @@ int main()
         return -1;
     }
     
-    // Бесконечный цикл
+
     while (1) {
         cv::Mat frame;
-        cap >> frame;  // Захватываем кадр
+        cap >> frame;  
         
         if (!frame.empty()) {
-            // Показываем изображение
+            
             cv::imshow("Webcam", frame);
             
-            // Ждём нажатие клавиши (30 мс)
+            
             char key = cv::waitKey(30);
             if (key == 's') {
                 cv::imwrite("somefile.jpg", frame);
